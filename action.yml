@@ -1,0 +1,50 @@
+name: 'OpxSkills SKILL.md Validator'
+author: 'OpxSkills'
+description: 'Lint SKILL.md YAML frontmatter, trigger wording, casing, and token budgets on pull requests with annotations and sticky PR summaries.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  paths:
+    description: 'Comma- or newline-separated files or directories to scan for SKILL.md files.'
+    required: false
+    default: '.claude/skills,.cursor/skills,.agents/skills'
+  fail-on-warnings:
+    description: 'Fail the check if any SKILL.md file has warnings (not just blocking errors).'
+    required: false
+    default: 'false'
+  fail-on-missing:
+    description: 'Fail the check if no SKILL.md files are found under the configured paths.'
+    required: false
+    default: 'false'
+  min-score:
+    description: 'Minimum required 0-100 score per SKILL.md file (0 disables score threshold).'
+    required: false
+    default: '0'
+  comment-pr:
+    description: 'Post or update a sticky SKILL.md audit summary comment on pull requests.'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token used to post sticky pull request comments (e.g. ${{ github.token }}).'
+    required: false
+    default: ''
+
+outputs:
+  files-checked:
+    description: 'Total number of SKILL.md files scanned.'
+  passed:
+    description: 'Number of SKILL.md files that passed validation.'
+  failed:
+    description: 'Number of SKILL.md files that failed validation.'
+  warnings:
+    description: 'Total warning count across all scanned files.'
+  average-score:
+    description: 'Average 0-100 quality score across all scanned files.'
+  summary-markdown:
+    description: 'Rendered GitHub-flavored Markdown audit report.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'

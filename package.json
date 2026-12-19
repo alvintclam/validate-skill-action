@@ -1,0 +1,33 @@
+{
+  "name": "validate-skill-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency GitHub Action to lint SKILL.md YAML frontmatter, trigger cues, casing, and token budgets on pull requests.",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test src/index.test.mjs"
+  },
+  "keywords": [
+    "github-action",
+    "skill-md",
+    "claude-code",
+    "cursor",
+    "github-copilot",
+    "codex",
+    "gemini-cli",
+    "ai-agents",
+    "linter",
+    "opxskills"
+  ],
+  "author": "OpxSkills <hello@opxskills.com>",
+  "license": "MIT",
+  "homepage": "https://www.opxskills.com/tools/skill-validator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alvintclam/validate-skill-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
