@@ -1,6 +1,6 @@
 name: 'OpxSkills SKILL.md Validator'
 author: 'OpxSkills'
-description: 'Lint SKILL.md YAML frontmatter, trigger wording, casing, and token budgets on pull requests with annotations and sticky PR summaries.'
+description: 'Lint SKILL.md YAML frontmatter, triggers, casing, and token budgets on PRs with annotations and sticky PR summaries.'
 branding:
   icon: 'shield'
   color: 'blue'
